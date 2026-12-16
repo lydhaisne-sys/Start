@@ -504,7 +504,7 @@ const art = p => mainImage(p) ? photo(mainImage(p), p.name + " bracelet") : brac
 let filter = "All";
 let intent = "";
 function renderFilters(){
-  const types = ["All", ...new Set(PRODUCTS.map(p=>p.type))];
+  const types = ["All", ...[...new Set(PRODUCTS.map(p=>p.type))].sort((a,b)=>(a==="Sets")-(b==="Sets"))];
   document.getElementById("filters").innerHTML = types.map(t=>`<button class="${t===filter?"on":""}" onclick="filter='${t}';renderFilters();renderGrid()">${t}</button>`).join("")
     + (intent ? `<button class="active-intent" onclick="setIntent('')">${intent} ×</button>` : "");
 }

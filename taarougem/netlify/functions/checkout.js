@@ -47,7 +47,7 @@ exports.handler = async (event) => {
     form.append(`${p}[quantity]`, qty);
     form.append(`${p}[price_data][currency]`, SHOP.currency);
     form.append(`${p}[price_data][unit_amount]`, cents(product.price));
-    form.append(`${p}[price_data][product_data][name]`, `${product.name} bracelet, size ${item.size}`);
+    form.append(`${p}[price_data][product_data][name]`, `${product.name}${/(duo|trio|set)/i.test(product.name) ? "" : " bracelet"}, size ${item.size}`);
     form.append(`${p}[price_data][product_data][metadata][product_id]`, product.id);
     form.append(`${p}[price_data][product_data][metadata][size]`, item.size);
     const img = (product.images && product.images[0]) || product.image;
